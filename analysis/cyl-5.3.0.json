@@ -1,0 +1,33 @@
+{
+ "blender": "5.3.0",
+ "rows": [
+  {
+   "cylinders": 100,
+   "bmesh_ops": 78.5,
+   "bmesh_ops_polys": 2400,
+   "direct_faces": 4.1,
+   "direct_faces_polys": 2400
+  },
+  {
+   "cylinders": 300,
+   "bmesh_ops": 690.1,
+   "bmesh_ops_polys": 7200,
+   "direct_faces": 8.2,
+   "direct_faces_polys": 7200
+  },
+  {
+   "cylinders": 600,
+   "bmesh_ops": 2475.4,
+   "bmesh_ops_polys": 14400,
+   "direct_faces": 20.0,
+   "direct_faces_polys": 14400
+  },
+  {
+   "cylinders": 1200,
+   "bmesh_ops": 10064.7,
+   "bmesh_ops_polys": 28800,
+   "direct_faces": 48.1,
+   "direct_faces_polys": 28800
+  }
+ ]
+}

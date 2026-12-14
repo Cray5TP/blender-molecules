@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script><script src="charts.js"></script>
+<style>.frame{width:1280px;height:640px;padding:36px 48px}h2{font:700 28px Inter;letter-spacing:-.02em;margin:12px 0 4px}p.s{font:400 15px Inter;color:var(--text-secondary)}svg{position:absolute;left:0;top:136px}</style></head>
+<body><div class="frame"><div class="eyebrow">analysis/bench_bonds.py · tolerance 1.15 · 12 PubChem 3D records</div>
+<h2 id="h"></h2><p class="s">Bond = distance below 1.15 x the sum of covalent radii. Compared with the bond table inside each PubChem record (orders ignored).</p>
+<svg id="s" width="1280" height="500"></svg></div><script>
+const s=document.getElementById('s'),m=D.bonds.molecules;
+const t=m.reduce((a,x)=>a+x.sdf_bonds,0),f=m.reduce((a,x)=>a+x.found,0),miss=m.reduce((a,x)=>a+x.missing,0),extra=m.reduce((a,x)=>a+x.extra,0);
+document.getElementById('h').textContent=f+' of '+t+' bonds found, '+miss+' missing, '+extra+' extra, in all 12 molecules';
+const X0=240,W=760,max=80,row=36;
+m.forEach((x,i)=>{const y=10+i*row;T(s,X0-16,y+19,16,x.name,C.text,'end');
+ el(s,'rect',{x:X0,y:y+4,width:W*x.sdf_bonds/max,height:24,rx:5,fill:'#2a2a2a'});
+ el(s,'rect',{x:X0,y:y+4,width:W*x.found/max,height:24,rx:5,fill:C.c});
+ T(s,X0+W*x.sdf_bonds/max+14,y+22,15,x.found+' / '+x.sdf_bonds+'  ('+x.atoms+' atoms)',C.text)});
+T(s,X0,10+12*row+20,13,'green = bonds found by guess_bonds · grey = bonds listed in the PubChem record (they fully overlap here)',C.sec);
+</script></body></html>

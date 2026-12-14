@@ -1,0 +1,67 @@
+{
+ "blender": "5.2.4 LTS",
+ "size": 960,
+ "samples": 32,
+ "demos": [
+  {
+   "name": "caffeine",
+   "atoms": 24,
+   "bonds": 25,
+   "style": "ball_stick",
+   "sphere_overlaps": 0,
+   "hidden_bonds": 0,
+   "prepare_s": 0.001,
+   "build_s": 0.036,
+   "render_s": 1.084,
+   "png": "caffeine.png"
+  },
+  {
+   "name": "benzene",
+   "atoms": 12,
+   "bonds": 12,
+   "style": "ball_stick",
+   "sphere_overlaps": 0,
+   "hidden_bonds": 0,
+   "prepare_s": 0.001,
+   "build_s": 0.02,
+   "render_s": 0.283,
+   "png": "benzene.png"
+  },
+  {
+   "name": "nacl",
+   "atoms": 125,
+   "bonds": 300,
+   "style": "ball_stick",
+   "sphere_overlaps": 0,
+   "hidden_bonds": 0,
+   "prepare_s": 0.004,
+   "build_s": 0.055,
+   "render_s": 0.318,
+   "png": "nacl.png"
+  },
+  {
+   "name": "graphene",
+   "atoms": 138,
+   "bonds": 191,
+   "style": "ball_stick",
+   "sphere_overlaps": 0,
+   "hidden_bonds": 0,
+   "prepare_s": 0.003,
+   "build_s": 0.036,
+   "render_s": 0.402,
+   "png": "graphene.png"
+  },
+  {
+   "name": "catio3",
+   "atoms": 71,
+   "bonds": 48,
+   "style": "ball_stick",
+   "sphere_overlaps": 0,
+   "hidden_bonds": 0,
+   "prepare_s": 0.002,
+   "build_s": 0.024,
+   "render_s": 0.489,
+   "png": "catio3.png"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="term.js"></script>
+<style>
+.frame{width:960px;height:600px;padding:28px 34px}
+.win{position:absolute;left:34px;right:34px;top:28px;bottom:28px;padding:0;overflow:hidden}
+.bar{height:38px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 16px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#3a3a3a;display:block}
+.bar span{margin-left:10px;font:500 13px 'JetBrains Mono';color:var(--text-secondary)}
+#t{padding:14px 18px;font:400 13px/1.5 'JetBrains Mono';white-space:pre;color:var(--text-primary)}
+.p{color:var(--haiku)} .ok{color:var(--haiku)} .dim{color:var(--text-secondary)}
+</style></head><body><div class="frame"><div class="card win"><div class="bar"><i></i><i></i><i></i><span>blender-molecules</span></div><div id="t"></div></div></div>
+<script>
+// timeline: type each command (28 chars/s), then reveal its output lines (7 lines/s); keep the last 24 lines visible
+const CPS=28,LPS=7,GAP=0.6;
+const items=[];let t0=0;
+for(const c of TERM){const typeT=c.cmd.length/CPS;items.push({c,t0,typeT,outT0:t0+typeT+0.25});t0=t0+typeT+0.25+c.out.length/LPS+GAP}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function render(t){
+  const lines=[];
+  for(const it of items){
+    if(t<it.t0)break;
+    const n=Math.min(it.c.cmd.length,Math.floor((t-it.t0)*CPS));
+    lines.push('<span class="p">$</span> '+esc(it.c.cmd.slice(0,n))+(n<it.c.cmd.length?'<span class="dim">▌</span>':''));
+    if(t>=it.outT0){const k=Math.min(it.c.out.length,Math.floor((t-it.outT0)*LPS)+1);
+      for(const l of it.c.out.slice(0,k))lines.push(l.startsWith('PASS')||l.startsWith('SELFTEST_OK')?'<span class="ok">'+esc(l)+'</span>':esc(l))}
+  }
+  document.getElementById('t').innerHTML=lines.slice(-24).join('\n');
+}
+render(0);
+</script></body></html>

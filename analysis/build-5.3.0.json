@@ -1,0 +1,63 @@
+{
+ "blender": "5.3.0",
+ "shape": "graphene sheet, first N atoms",
+ "repeats": 3,
+ "rows": [
+  {
+   "atoms": 20,
+   "bonds": 23,
+   "bond_detect_ms": 0.3,
+   "ball_stick_build_ms": 41.0,
+   "spacefill_build_ms": 29.1
+  },
+  {
+   "atoms": 50,
+   "bonds": 60,
+   "bond_detect_ms": 0.7,
+   "ball_stick_build_ms": 46.7,
+   "spacefill_build_ms": 30.8
+  },
+  {
+   "atoms": 100,
+   "bonds": 123,
+   "bond_detect_ms": 3.4,
+   "ball_stick_build_ms": 92.0,
+   "spacefill_build_ms": 33.1
+  },
+  {
+   "atoms": 200,
+   "bonds": 251,
+   "bond_detect_ms": 3.1,
+   "ball_stick_build_ms": 48.2,
+   "spacefill_build_ms": 21.0
+  },
+  {
+   "atoms": 500,
+   "bonds": 699,
+   "bond_detect_ms": 12.2,
+   "ball_stick_build_ms": 135.0,
+   "spacefill_build_ms": 62.5
+  },
+  {
+   "atoms": 1000,
+   "bonds": 1443,
+   "bond_detect_ms": 23.3,
+   "ball_stick_build_ms": 312.5,
+   "spacefill_build_ms": 108.1
+  },
+  {
+   "atoms": 2000,
+   "bonds": 2931,
+   "bond_detect_ms": 25.5,
+   "ball_stick_build_ms": 464.9,
+   "spacefill_build_ms": 100.5
+  },
+  {
+   "atoms": 5000,
+   "bonds": 7399,
+   "bond_detect_ms": 101.6,
+   "ball_stick_build_ms": 1469.1,
+   "spacefill_build_ms": 340.9
+  }
+ ]
+}

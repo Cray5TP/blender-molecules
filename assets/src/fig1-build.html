@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script><script src="charts.js"></script>
+<style>.frame{width:1280px;height:640px;padding:36px 48px}h2{font:700 28px Inter;letter-spacing:-.02em;margin:12px 0 4px}p.s{font:400 15px Inter;color:var(--text-secondary)}svg{position:absolute;left:0;top:110px}</style></head>
+<body><div class="frame"><div class="eyebrow">analysis/bench_build.py · graphene sheet, first N atoms · median of 3 fresh scenes</div>
+<h2 id="h"></h2><p class="s">Build = atoms (one shared sphere mesh) + all bonds in one mesh. Blender 5.3.0 and 5.2.4 LTS, same PC. No rendering.</p>
+<svg id="s" width="1280" height="520"></svg></div><script>
+const s=document.getElementById('s'),X0=120,X1=1170,Y0=450,Y1=40;
+const rows=D.build.rows,r2=D.build524.rows,last=rows[rows.length-1];
+document.getElementById('h').textContent=last.atoms.toLocaleString('en')+' atoms and '+last.bonds.toLocaleString('en')+' bonds build in '+(last.ball_stick_build_ms/1000).toFixed(1)+' s; time grows about linearly with atom count';
+const xm=5000,ym=1600,px=a=>X0+(X1-X0)*a/xm,py=t=>Y0-(Y0-Y1)*t/ym;
+for(const t of [0,400,800,1200,1600]){el(s,'line',{x1:X0,x2:X1,y1:py(t),y2:py(t),stroke:C.line});T(s,X0-12,py(t)+5,14,t+' ms',C.sec,'end')}
+for(const a of [0,1000,2000,3000,4000,5000]){T(s,px(a),Y0+28,14,a.toLocaleString('en'),C.sec,'middle')}
+T(s,(X0+X1)/2,Y0+58,14,'atoms',C.sec,'middle');
+function line(rs,k,col,dash){const pts=rs.map(r=>[px(r.atoms),py(r[k])]);el(s,'polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:col,'stroke-width':3,'stroke-dasharray':dash||''});pts.forEach(p=>el(s,'circle',{cx:p[0],cy:p[1],r:4.5,fill:col}))}
+line(rows,'ball_stick_build_ms',C.b);line(r2,'ball_stick_build_ms',C.b,'7 6');line(rows,'spacefill_build_ms',C.a);line(rows,'bond_detect_ms',C.c);
+const lg=[[C.b,'ball & stick, Blender 5.3.0 ('+last.ball_stick_build_ms+' ms at 5,000)',''],[C.b,'ball & stick, Blender 5.2.4 ('+r2[r2.length-1].ball_stick_build_ms+' ms)','7 6'],[C.a,'space-filling, 5.3.0 ('+last.spacefill_build_ms+' ms, no bonds drawn)',''],[C.c,'bond detection only, pure Python ('+last.bond_detect_ms+' ms)','']];
+lg.forEach((l,i)=>{const y=70+i*26;el(s,'line',{x1:150,x2:190,y1:y,y2:y,stroke:l[0],'stroke-width':3,'stroke-dasharray':l[2]});T(s,202,y+5,15,l[1],C.text)});
+</script></body></html>

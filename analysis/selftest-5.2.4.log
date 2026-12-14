@@ -1,0 +1,9 @@
+PASS bond count benzene = 12
+PASS ball_stick geometry + materials
+PASS style radii (ball_stick / spacefill / stick)
+PASS bond orders 1/2/3 -> 1/2/3 rods
+PASS bond_objects orientation + length
+PASS polyhedra (8 octahedra) + cell edges
+PASS materials reused, no stale cache after reset
+PASS Eevee render x3 (ball_stick, spacefill, stick)
+SELFTEST_OK 8 checks 5.2.4 LTS

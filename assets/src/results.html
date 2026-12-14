@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:600px;padding:36px 48px}
+h2{font:700 28px Inter;letter-spacing:-.02em;margin:12px 0 4px}
+p.s{font:400 15px Inter;color:var(--text-secondary)}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:22px}
+.c{padding:10px}
+.c img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.c .n{font:600 17px 'JetBrains Mono';margin:12px 4px 2px}
+.c .d{font:400 12px 'JetBrains Mono';color:var(--text-secondary);margin:0 4px 2px}
+.c .t{font:500 13px 'JetBrains Mono';color:var(--haiku);margin:6px 4px 4px}
+.foot{position:absolute;left:48px;bottom:22px;color:var(--text-secondary)}
+</style></head><body><div class="frame">
+<div class="eyebrow">examples/render_demos.py · Eevee 960 x 960 · 32 samples</div>
+<h2>Five demos, five clean stills, 0 overlapping spheres</h2>
+<p class="s" id="sub"></p>
+<div class="row" id="row"></div>
+<div class="foot">Overlap check = blender_molecules.find_overlaps (non-bonded spheres that intersect, bonds hidden by their own atoms). Measured, one run per demo.</div>
+</div><script>
+const L={caffeine:["caffeine","PubChem 3D · ball & stick"],benzene:["benzene","PubChem 3D · double bonds as rods"],nacl:["NaCl","rock salt, 2x2x2 cells, in code"],graphene:["graphene","honeycomb sheet, in code"],catio3:["CaTiO3","ideal cubic, TiO6 polyhedra, in code"]};
+document.getElementById('row').innerHTML=D.render.demos.map(d=>`<div class="card c"><img src="../renders/${d.name}.jpg"><div class="n">${L[d.name][0]}</div><div class="d">${d.atoms} atoms · ${d.bonds} bonds</div><div class="d">${L[d.name][1]}</div><div class="t">build ${(d.build_s*1000).toFixed(0)} ms</div><div class="t" style="margin-top:0">Eevee render ${d.render_s.toFixed(2)} s</div></div>`).join('');
+const tot=D.render.demos.reduce((a,d)=>a+d.sphere_overlaps+d.hidden_bonds,0);
+document.getElementById('sub').textContent='Blender '+D.render.blender+' · overlapping spheres + hidden bonds found across all five: '+tot;
+</script></body></html>

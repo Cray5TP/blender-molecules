@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script><script src="charts.js"></script>
+<style>.frame{width:1280px;height:640px;padding:36px 48px}h2{font:700 28px Inter;letter-spacing:-.02em;margin:12px 0 4px}p.s{font:400 15px Inter;color:var(--text-secondary)}svg{position:absolute;left:0;top:130px}</style></head>
+<body><div class="frame"><div class="eyebrow">analysis/bench_bonds.py · tolerance sweep over the same 12 molecules (256 true bonds)</div>
+<h2 id="h"></h2><p class="s">Precision = found bonds that are real. Recall was 100% at every tolerance tested. Default is 1.15.</p>
+<svg id="s" width="1280" height="500"></svg></div><script>
+const s=document.getElementById('s'),T0=D.bonds.tolerances,ks=Object.keys(T0),X0=130,Y0=400,Y1=50,py=v=>Y0-(Y0-Y1)*v;
+const ok=ks.filter(k=>T0[k].false_positive===0);
+document.getElementById('h').textContent='No wrong bonds from tolerance '+ok[0]+' to '+ok[ok.length-1]+'; at 1.7 a third of the bonds are false';
+for(const v of [0,.25,.5,.75,1]){el(s,'line',{x1:X0,x2:1200,y1:py(v),y2:py(v),stroke:C.line});T(s,X0-12,py(v)+5,14,Math.round(v*100)+'%',C.sec,'end')}
+const gw=1070/ks.length;
+ks.forEach((k,i)=>{const x=X0+i*gw+gw/2,v=T0[k],good=v.false_positive===0;
+ el(s,'rect',{x:x-34,y:py(v.precision),width:68,height:Y0-py(v.precision),rx:5,fill:good?C.c:C.b});
+ T(s,x,py(v.precision)-10,15,(v.precision*100).toFixed(1)+'%',C.text,'middle');
+ T(s,x,Y0+28,17,'x'+(+k).toFixed(2),k==='1.15'?C.text:C.sec,'middle',k==='1.15'?700:400);
+ T(s,x,Y0+50,13,v.false_positive+' false',C.sec,'middle')});
+T(s,X0+4,Y0+82,13,'x = multiplier on the sum of covalent radii (Cordero). 1.15 is the library default.',C.sec);
+</script></body></html>

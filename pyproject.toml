@@ -1,0 +1,21 @@
+[project]
+name = "blender-molecules"
+version = "0.1.0"
+description = "Atoms, bonds and polyhedra in Blender 5.x from SDF/MOL files, ASE crystals and 2D sheets, with pure-Python bond detection"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Cray5TP" }]
+requires-python = ">=3.11"
+dependencies = []  # chem/structures/pubchem are pure Python; scene runs inside Blender (bpy)
+
+[project.optional-dependencies]
+ase = ["ase"]      # LGPL; only needed if you call from_ase() with an ase.Atoms
+
+[project.urls]
+Homepage = "https://github.com/Cray5TP/blender-molecules"
+
+[tool.setuptools]
+packages = ["blender_molecules"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
