@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/growth.gif" alt="카페인이 원자 하나씩 자라고, 결합이 각 원자에서 뻗은 뒤, 분자가 한 바퀴 돌아요" width="40%"></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+왼쪽은 원소와 xyz 좌표만 나열된 벤젠 데이터예요. 오른쪽은 같은 원자로 `blender_molecules`가 거리에서 결합 12개를 찾아 만든 볼앤스틱 장면을 Eevee로 렌더한 것이에요. `BLENDER=<blender> python analysis/before_after.py`로 만들었어요.
+
 ## 🤔 왜 만들었나요
 
 분자를 블렌더에 넣으려면 보통 큰 애드온이 필요하거나 공-막대 모델을 손으로 만들어야 해요. 이 저장소는 스크립트에서 부르는 작은 함수 모음이에요. 구조를 읽고, 결합을 찾고, 깔끔한 형상을 만들고, 카메라와 조명까지 둘러 줘요. 위 데모는 전부 [`examples/render_demos.py`](examples/render_demos.py)로 그렸고, 결합 검출은 눈대중이 아니라 실제 PubChem 기록과 비교해서 확인했어요.

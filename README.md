@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/growth.gif" alt="Caffeine grows atom by atom, bonds extend from each atom, then the molecule turns once" width="40%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: benzene as a bare list of element and xyz coordinates. Right: the ball-and-stick scene `blender_molecules` builds from the same atoms (12 bonds found from distances), rendered with Eevee. Made with `BLENDER=<blender> python analysis/before_after.py`.
+
 ## 🤔 Why
 
 Getting a molecule into Blender usually means a big add-on or a hand-made ball-and-stick. This is a small set of functions you call from a script: read a structure, find the bonds, build clean geometry, put a camera and lights around it. Every demo above is rendered by [`examples/render_demos.py`](examples/render_demos.py), and the bond detection is checked against real PubChem records, not eyeballed.
