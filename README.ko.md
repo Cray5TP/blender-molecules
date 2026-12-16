@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="블렌더 안의 분자와 결정, 결합 검증 완료. 결합 256개 중 256개를 찾았고 전부 실측이에요." width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="블렌더 안의 분자와 결정, 결합 검증 완료. 결합 256개 중 256개를 찾았고 전부 실측이에요." width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,13 +21,13 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-작동-방식">⚙️ 작동 방식</a> · <a href="#%EF%B8%8F-한계">⚠️ 한계</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="Eevee로 그린 데모 5개: 카페인, 벤젠, NaCl, 그래핀, CaTiO3. 겹치는 구는 0개" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="Eevee로 그린 데모 5개: 카페인, 벤젠, NaCl, 그래핀, CaTiO3. 겹치는 구는 0개" width="100%"></p>
 
 <p align="center"><img src="assets/growth.gif" alt="카페인이 원자 하나씩 자라고, 결합이 각 원자에서 뻗은 뒤, 분자가 한 바퀴 돌아요" width="40%"></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="Before and after" width="100%"></p>
 
 왼쪽은 원소와 xyz 좌표만 나열된 벤젠 데이터예요. 오른쪽은 같은 원자로 `blender_molecules`가 거리에서 결합 12개를 찾아 만든 볼앤스틱 장면을 Eevee로 렌더한 것이에요. `BLENDER=<blender> python analysis/before_after.py`로 만들었어요.
 
@@ -87,12 +87,12 @@ atoms = chem.from_ase(cu); bm.build(atoms, chem.guess_bonds(atoms))
 
 <table>
 <tr>
-<td width="50%"><img src="assets/fig2-bonds.png" alt="분자 12개의 결합 256개 중 256개를 찾음"><br><sub><b>그림 1</b> 물부터 콜레스테롤(원자 74개)까지 PubChem 분자 12개에서 결합 256개 중 256개를 찾았고, 빠진 것과 잘못 찾은 것은 0개예요.</sub></td>
-<td width="50%"><img src="assets/fig4-tolerance.png" alt="허용치별 결합 검출 정밀도"><br><sub><b>그림 2</b> 허용치 1.05~1.30에서는 잘못된 결합이 0개, 1.50에서 3개, 1.70에서 137개(전체의 3분의 1)예요. 기본값은 1.15예요.</sub></td>
+<td width="50%"><img src="assets/fig2-bonds.ko.png" alt="분자 12개의 결합 256개 중 256개를 찾음"><br><sub><b>그림 1</b> 물부터 콜레스테롤(원자 74개)까지 PubChem 분자 12개에서 결합 256개 중 256개를 찾았고, 빠진 것과 잘못 찾은 것은 0개예요.</sub></td>
+<td width="50%"><img src="assets/fig4-tolerance.ko.png" alt="허용치별 결합 검출 정밀도"><br><sub><b>그림 2</b> 허용치 1.05~1.30에서는 잘못된 결합이 0개, 1.50에서 3개, 1.70에서 137개(전체의 3분의 1)예요. 기본값은 1.15예요.</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="assets/fig1-build.png" alt="원자 수에 따른 빌드 시간"><br><sub><b>그림 3</b> 원자 5,000개 + 결합 7,399개가 5.3.0에서 1,469 ms, 5.2.4에서 1,362 ms 걸려요. 결합 없는 공간 채움 모델은 341 ms예요.</sub></td>
-<td width="50%"><img src="assets/fig3-render.png" alt="데모별 Eevee 렌더 시간"><br><sub><b>그림 4</b> 960 px Eevee 스틸 한 장은 10번 중 9번이 0.18~0.49초, 한 번이 1.08초였어요.</sub></td>
+<td width="50%"><img src="assets/fig1-build.ko.png" alt="원자 수에 따른 빌드 시간"><br><sub><b>그림 3</b> 원자 5,000개 + 결합 7,399개가 5.3.0에서 1,469 ms, 5.2.4에서 1,362 ms 걸려요. 결합 없는 공간 채움 모델은 341 ms예요.</sub></td>
+<td width="50%"><img src="assets/fig3-render.ko.png" alt="데모별 Eevee 렌더 시간"><br><sub><b>그림 4</b> 960 px Eevee 스틸 한 장은 10번 중 9번이 0.18~0.49초, 한 번이 1.08초였어요.</sub></td>
 </tr>
 </table>
 
