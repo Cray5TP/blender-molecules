@@ -19,7 +19,7 @@ from blender_molecules import chem, structures
 def compose(before, after, cap_b, cap_a, out, W=1600, pad=30):
     """Two labelled panels (Before / After) with a wrapped caption under each, dark background."""
     pw = (W - 3 * pad) // 2
-    f = (lambda s: ImageFont.truetype("malgun.ttf", s)) if KO else (lambda s: ImageFont.load_default(s))
+    f = (lambda s: (lambda t: (t.set_variation_by_name("Regular"), t)[1])(ImageFont.truetype("C:/Windows/Fonts/NotoSansKR-VF.ttf", s))) if KO else (lambda s: ImageFont.load_default(s))
     def wrap(t, font):
         lines, cur = [], ""
         for w in t.split():
