@@ -25,6 +25,10 @@
 
 <p align="center"><img src="assets/growth.gif" alt="Caffeine grows atom by atom, bonds extend from each atom, then the molecule turns once" width="40%"></p>
 
+## 🌱 New here?
+
+Chemists draw molecules as balls (atoms) joined by sticks (bonds). To get that look in Blender, a free 3D program, you normally need a large add-on or hours of hand work. This repo is a small set of Python functions: give it a molecule file, a crystal or a flat sheet like graphene, and it finds the bonds, builds the 3D objects and sets up a camera and lights. It is for students, teachers and designers who want clean molecule pictures or animations. The headline "256 of 256 bonds" means we compared the bonds it found in 12 real molecules with the official bond lists from PubChem, a public chemistry database, and nothing was missing or extra.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -85,6 +89,8 @@ Ionic crystals and polyhedra: restrict the bonds to the pairs you mean (`only={(
 
 ## 📊 Results
 
+**How to read the numbers:** for bonds found, the target is every bond with nothing missing (a missed bond is a stick that is not drawn) and nothing extra (a false stick), so 256 / 256 with 0 and 0 is the best possible result. The tolerance chart shows the safe zone: 1.05 to 1.30 gave no false bonds, and the default 1.15 sits inside it, while 1.70 invents a third of all bonds. For times, lower is better: 1.5 s for 5,000 atoms is quick enough to feel instant, and 209x means the same job took about 48 ms instead of 10 seconds. These numbers are only for small organic molecules (see Limits), so do not assume the same score on metals or crystals.
+
 <table>
 <tr>
 <td width="50%"><img src="assets/fig2-bonds.png" alt="256 of 256 bonds found in 12 molecules"><br><sub><b>Fig. 1</b> 256 of 256 bonds found, 0 missing, 0 extra, in 12 PubChem molecules from water to cholesterol (74 atoms).</sub></td>
@@ -129,6 +135,32 @@ The 209x is the 5.3.0 figure at 1,200 rods (10,064.7 ms vs 48.1 ms); on 5.2.4 it
 - **The self-test render check only asks that the picture is not blank.** Visual quality was judged by looking at the five demos.
 - **Colors and radii** cover 35 elements; others fall back to purple and 1.5 A covalent / 1.8 A van der Waals.
 - **Independent code.** It contains no Molecular Nodes code and no code from other add-ons. See [CREDITS.md](CREDITS.md) for data sources (PubChem is public domain; nothing from PubChem is bundled).
+
+## 📖 Words used here
+
+- **Blender:** a free 3D program for modelling and rendering.
+- **Atom / bond / molecule:** an atom is one particle such as carbon; a bond is the link between two atoms; a molecule is a group of bonded atoms, for example caffeine.
+- **Ball-and-stick / space-filling / stick:** three drawing styles. Ball-and-stick shows small balls and thin rods; space-filling shows big touching balls; stick shows only the rods.
+- **Double / triple bond:** a stronger link between two atoms, drawn here as two or three parallel rods.
+- **Covalent radius / van der Waals radius:** two ways to measure an atom's size. The first is used to decide whether two atoms are close enough to be bonded; the second is the size of the atom's "cloud" for space-filling pictures.
+- **Tolerance:** how much farther apart than the textbook distance two atoms may be and still count as bonded. 1.15 means 15% extra.
+- **Å (angstrom, written A):** a tiny length: one ten-billionth of a metre. Typical bonds are 1 to 2 Å long.
+- **PubChem / CID:** a free public database of molecules, where each has a number called a CID.
+- **SDF / MOL / V2000:** a plain text file format for a molecule's atoms and bonds. V2000 is the older of its two versions.
+- **ASE / crystal / unit cell / perovskite / rock salt / graphene:** ASE is a Python toolkit for atoms. A crystal repeats a small block (the unit cell) in all directions. Rock salt (NaCl) and perovskite (CaTiO3) are two crystal patterns; graphene is a one-atom-thick sheet of carbon.
+- **Polyhedron / convex hull / ligand / octahedron:** a solid shape drawn around a central atom and its neighbours (the ligands); an octahedron has eight faces, like TiO6.
+- **Mesh / geometry:** the 3D surface made of connected points and faces that Blender draws.
+- **Eevee / Cycles / render / still:** Blender's fast and realistic renderers, rendering means making a picture from the 3D scene, and a still is one picture.
+- **UV sphere / BSDF / clearcoat / alpha blending:** a ball made of rings, a material type that behaves like real surfaces, a glossy top layer like on plastic, and see-through blending.
+- **`bmesh.ops`:** Blender's built-in tools for editing meshes with code. Calling them in a loop was slow here.
+- **`sys.path`:** the list of folders Python looks in when you `import` something.
+- **Precision / false bond:** precision is how many of the bonds the tool reports are real; a false bond is one that is not.
+- **Median:** the middle value of several runs.
+- **pytest / self-test:** pytest runs automatic checks in plain Python; the self-test runs checks inside Blender.
+- **Pure Python / grid search / brute force:** code with no extra libraries; a trick that only compares nearby atoms; and checking every possible pair, the slow but simple way.
+- **Aromaticity / valence:** chemistry rules (ring-shaped stable bonding and how many bonds an atom can have) that the tool does not use.
+- **ms / s:** milliseconds (a thousandth of a second) and seconds.
+- **MIT / GPL / LGPL / public domain:** licences. MIT is very free to reuse; GPL and LGPL are about sharing code changes; public domain means no owner restrictions.
 
 ## ⭐ If this helped
 
